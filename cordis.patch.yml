@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-session-queue-marker
+      name: '@nuoiosa/dsh-session-queue-marker'
+      config: {}

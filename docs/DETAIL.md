@@ -1,0 +1,1 @@
+![Sidebar session rows: a working session keeps the native spinner, a queued session shows an hourglass, a session waiting for its background job shows pause bars](preview.svg)

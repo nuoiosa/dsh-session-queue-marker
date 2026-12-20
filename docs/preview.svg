@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" rx="20" fill="#EEF1F5"/>
+  <!-- sidebar panel -->
+  <rect x="40" y="30" width="560" height="240" rx="16" fill="#FFFFFF" stroke="#DDE2E8"/>
+  <path d="M40 46 a16 16 0 0 1 16 -16 h528 a16 16 0 0 1 16 16 v28 h-560 z" fill="#F7F9FB"/>
+  <text x="64" y="58" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#5B6672">Sessions</text>
+  <!-- row 1: working — native spinner stays -->
+  <rect x="56" y="90" width="528" height="44" rx="10" fill="#F2F6FF"/>
+  <circle cx="84" cy="112" r="9" fill="none" stroke="#C7D2E0" stroke-width="3"/>
+  <path d="M84 103 a9 9 0 0 1 9 9" fill="none" stroke="#4C7EF3" stroke-width="3" stroke-linecap="round"/>
+  <rect x="108" y="105" width="200" height="14" rx="7" fill="#B9C6DA"/>
+  <!-- row 2: queued — hourglass replaces the spinner -->
+  <rect x="56" y="146" width="528" height="44" rx="10" fill="#FFFFFF" stroke="#E4E9EF"/>
+  <rect x="76" y="155" width="16" height="3" rx="1.5" fill="#E8A33D"/>
+  <rect x="76" y="178" width="16" height="3" rx="1.5" fill="#E8A33D"/>
+  <path d="M78 158.5 L90 158.5 L84 167.5 Z" fill="#E8A33D"/>
+  <path d="M78 177.5 L90 177.5 L84 168.5 Z" fill="#F3C878"/>
+  <rect x="108" y="161" width="170" height="14" rx="7" fill="#C6CFDB"/>
+  <!-- row 3: self-pause on a background job — pause bars -->
+  <rect x="56" y="202" width="528" height="44" rx="10" fill="#FFFFFF" stroke="#E4E9EF"/>
+  <rect x="78" y="212" width="4.8" height="16" rx="2.4" fill="#c9825a"/>
+  <rect x="85.2" y="212" width="4.8" height="16" rx="2.4" fill="#c9825a"/>
+  <rect x="108" y="217" width="150" height="14" rx="7" fill="#C6CFDB"/>
+  <text x="320" y="288" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#8A94A1">working: native spinner · queued: hourglass · waiting for a job: pause bars</text>
+</svg>

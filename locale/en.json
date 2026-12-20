@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session queue marker",
+    "description": "Marks sidebar session rows whose active run is queued behind the model stream or stalled with an hourglass instead of the native spinner; actively working sessions keep the spinner."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "@nuoiosa/dsh-session-queue-marker",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Marks sidebar session rows whose run is queued behind the model stream (hourglass) or self-paused on a background job (pause bars) instead of the native spinner; actively working sessions keep it.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "sidebar",
+    "session",
+    "queue",
+    "marker",
+    "hourglass",
+    "spinner",
+    "session-status"
+  ],
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "CHANGELOG.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-0 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-session-status"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
