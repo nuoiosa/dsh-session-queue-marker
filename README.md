@@ -41,6 +41,10 @@ sessions keep the native spinner.
   silent with an older last event). Queue-waiting tails (`user/message`,
   `step/start`, `request/header`, `request/context`, …) mark after 3 s of
   silence; other tails after 30 s; `turn/end` is never marked.
+- Parallel-engine guard: a session sitting on a request tail
+  (`request/header`, `request/context`) behind a *streaming* holder is usually
+  prefilling, not queued, so it waits out a 20 s grace before marking; behind
+  a silent older holder the 3 s fast threshold still applies.
 - Self-pause: the `job/registered` tail plus a 10 s grace period.
 - Rendering: a trailing-slot tagger sets
   `data-dsh-session-queue-marker="<kind>"` on the row; injected CSS hides the
@@ -62,9 +66,10 @@ an app restart (client.js edits are hot-delivered via HMR while developing).
 
 ### Limitations
 
-- Queue detection assumes serial-pool semantics: with a parallel engine pool,
-  two sessions in prefill at once may mark the newer one (indistinguishable
-  without pool-size knowledge).
+- Queue detection assumes serial-pool semantics; the parallel-engine grace
+  (20 s behind a streaming holder) suppresses the common prefill false
+  positive, but a genuinely queued request-tail session is then marked only
+  after the grace expires.
 - The marker reads another plugin's row DOM and overrides the native spinner
   CSS — there is no slot for the leading status cell (documented deviation).
   A DSH UI redesign may require updating the DOM contract (`data-row-key`,
@@ -106,6 +111,10 @@ Maintainer docs: [DEVELOPMENT.md](DEVELOPMENT.md).
   семантика серийного пула). Хвосты ожидания очереди (`user/message`,
   `step/start`, `request/header`, `request/context`, …) помечаются через 3 с
   тишины; остальные — через 30 с; `turn/end` не помечается никогда.
+- Страж параллельного движка: сессия на хвосте запроса (`request/header`,
+  `request/context`) за стримящимся держателем обычно префиллится, а не стоит
+  в очереди, поэтому ждёт 20 с льготного периода; за молчащим старым
+  держателем действует быстрый порог 3 с.
 - Self-pause: хвост `job/registered` плюс 10 с льготного периода.
 - Рендер: tagger в trailing-слоте ставит на строку
   `data-dsh-session-queue-marker="<kind>"`; инжектированный CSS скрывает
@@ -128,9 +137,10 @@ Maintainer docs: [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ### Ограничения
 
-- Детекция очереди предполагает семантику серийного пула: при параллельном
-  пуле движков две сессии одновременно в префилле могут пометить более новую
-  (без знания размера пула неразличимо).
+- Детекция очереди предполагает семантику серийного пула; льготный период
+  параллельного движка (20 с за стримящимся держателем) гасит типичный ложный
+  ⏳ в префилле, но реально стоящая в очереди запросная сессия помечается
+  лишь по истечении льготного периода.
 - Маркер читает DOM чужой строки и переопределяет CSS нативного спиннера —
   слота для левой статус-ячейки не существует (задокументированное отклонение).
   Редизайн UI DSH может потребовать обновления DOM-контракта (`data-row-key`,

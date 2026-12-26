@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.1 — 2026-12-26
+
+- Parallel-engine guard: a request-tail session (`request/header`,
+  `request/context`) behind a *streaming* holder is usually prefilling, not
+  queued, so it waits out a 20 s grace before the hourglass; behind a silent
+  older holder the 3 s fast threshold still applies. Fixes the false hourglass
+  on continuous-batching engines.
+
 ## v1.0.0 — 2026-12-20
 
 - Initial public release (supersedes internal 0.x development builds).

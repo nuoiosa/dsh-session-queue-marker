@@ -1,6 +1,6 @@
 {
   "name": "@nuoiosa/dsh-session-queue-marker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Marks sidebar session rows whose run is queued behind the model stream (hourglass) or self-paused on a background job (pause bars) instead of the native spinner; actively working sessions keep it.",
   "keywords": [

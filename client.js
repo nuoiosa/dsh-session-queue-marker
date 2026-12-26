@@ -18,6 +18,12 @@ window.__ModuleLoader__.load({
       const FAST_TAILS = new Set(['user/message', 'plugin:timeline/request', 'step/start',
         'system/message', 'agent/inbox/spliced', 'request/header', 'request/context']);
       const FAST_THRESHOLD_MS = 3000;
+      /** Tails meaning "request sent to engine, awaiting admission/prefill". On a parallel
+       *  engine (continuous batching) a silent session sitting on these tails is usually
+       *  PREFILLING, not queued — so while the holder is streaming we wait out a grace. */
+      const PREFILL_TAILS = new Set(['request/header', 'request/context']);
+      /** Grace before a request-tail session is marked queue behind a streaming holder. */
+      const PREFILL_GRACE_MS = 20000;
       /** Tail that means the engine is emitting tokens for this session right now. */
       const STREAM_TAIL = 'assistant/live-chunk';
       /** Re-evaluation period for the silence threshold. */
@@ -101,7 +107,8 @@ window.__ModuleLoader__.load({
             /** Two wait paths, engine-agnostic:
              *  1) queue: engine held by ANOTHER session (streaming, or silent with an older
              *     lastAt: serial-pool semantics) → mark past the per-tail threshold (fast for
-             *     queue tails);
+             *     queue tails). On a parallel engine a request-tail session behind a STREAMING
+             *     holder is usually prefilling, not queued, so it waits out PREFILL_GRACE_MS;
              *  2) self-pause: the session registered a background job and waits for it to
              *     settle → mark past the grace period. Thinking/prefill silence (engine working
              *     on this very request) keeps the native spinner. */
@@ -178,16 +185,18 @@ window.__ModuleLoader__.load({
                 for (const [id, s] of state) {
                   if (!s.src || s.pending) continue;
                   let holder = false;
+                  let holderStreaming = false;
                   for (const [oid, o] of state) {
                     if (oid === id || o.toolOpen || o.pending) continue;
-                    if (o.tail === STREAM_TAIL
-                      || (o.silence > o.threshold && o.lastAt < s.lastAt)) {
-                      holder = true;
-                      break;
-                    }
+                    if (o.tail === STREAM_TAIL) { holder = true; holderStreaming = true; }
+                    else if (o.silence > o.threshold && o.lastAt < s.lastAt) { holder = true; }
                   }
                   if (holder) {
-                    if (!s.toolOpen && !WORKING_TAILS.has(s.tail) && s.silence > s.threshold) {
+                    // Parallel-engine guard: a request-tail session behind a STREAMING holder is
+                    // usually prefilling, not queued — wait out the grace before marking it.
+                    const grace = holderStreaming && PREFILL_TAILS.has(s.tail)
+                      ? PREFILL_GRACE_MS : s.threshold;
+                    if (!s.toolOpen && !WORKING_TAILS.has(s.tail) && s.silence > grace) {
                       next.set(id, 'queue');
                     }
                   }
